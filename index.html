@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Web | Uconex para Estefani</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --accent-color: #000000;
+            --gray-light: #f4f4f4;
+            --gray-medium: #888888;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+        p { margin-bottom: 1em; color: #444; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- HEADER --- */
+        header { 
+            padding: 20px 0; 
+            border-bottom: 1px solid var(--gray-light); 
+            position: sticky; 
+            top: 0; 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
+        .tagline { font-size: 0.8rem; color: var(--gray-medium); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            padding: 80px 0 60px; 
+            text-align: center; 
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: #555; }
+        .hero-badge { 
+            display: inline-block; 
+            background: var(--gray-light); 
+            padding: 5px 15px; 
+            border-radius: 50px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            margin-bottom: 20px;
+        }
+
+        /* --- VISUAL EXAMPLES (MOCKUPS) --- */
+        .visual-demo { background: var(--gray-light); padding: 80px 0; margin: 40px 0; }
+        .demo-intro { text-align: center; margin-bottom: 50px; }
+        
+        .mockup-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; 
+            align-items: start;
+        }
+
+        /* Phone Frame CSS */
+        .phone-mockup {
+            background: #fff;
+            border: 8px solid #000;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .phone-notch {
+            width: 40%;
+            height: 20px;
+            background: #000;
+            position: absolute;
+            top: 0;
+            left: 30%;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 2;
+        }
+
+        /* Wireframe Blocks inside Phone */
+        .wf-header { height: 180px; background: #111; display: flex; align-items: center; justify-content: center; color: #fff; flex-direction: column; text-align: center; padding: 20px; }
+        .wf-title { width: 80%; height: 10px; background: #333; margin-bottom: 10px; border-radius: 4px; }
+        .wf-btn { width: 40%; height: 30px; background: #fff; border-radius: 4px; margin-top: 10px; color: #000; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        .wf-section { padding: 20px; border-bottom: 1px solid #eee; }
+        .wf-line { width: 100%; height: 8px; background: #eee; margin-bottom: 8px; border-radius: 2px; }
+        .wf-line.short { width: 60%; }
+        .wf-img-placeholder { width: 100%; height: 100px; background: #f4f4f4; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; margin-bottom: 10px; }
+        
+        .wf-whatsapp-btn { 
+            background: #25D366; color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px; font-weight: bold; font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        .mockup-label { text-align: center; margin-top: 15px; font-weight: bold; font-size: 0.9rem; }
+
+        /* --- PRICING --- */
+        .pricing-section { padding: 80px 0; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .price-card { 
+            border: 1px solid #eee; 
+            padding: 40px; 
+            border-radius: 10px; 
+            transition: all 0.3s ease;
+        }
+        .price-card.featured { 
+            background: #000; 
+            color: #fff; 
+            border-color: #000;
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .price-card.featured p { color: #ccc; }
+        .price-card.featured ul li { border-bottom: 1px solid #333; }
+
+        .price-header h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price-amount { font-size: 3rem; font-weight: 900; margin: 20px 0; display: block; }
+        .price-amount span { font-size: 1rem; font-weight: 400; vertical-align: top; }
+        
+        .features-list { list-style: none; margin: 30px 0; }
+        .features-list li { padding: 15px 0; border-bottom: 1px solid #f4f4f4; font-size: 0.95rem; display: flex; justify-content: space-between; }
+        
+        .btn { 
+            display: block; 
+            width: 100%; 
+            padding: 18px; 
+            text-align: center; 
+            background: #000; 
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border-radius: 5px; 
+            border: 1px solid #000;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #333; }
+        
+        .btn-outline { background: transparent; color: #fff; border: 1px solid #fff; }
+        .btn-outline:hover { background: #fff; color: #000; }
+
+        /* --- FOOTER --- */
+        footer { background: #000; color: #fff; padding: 50px 0; text-align: center; margin-top: 50px; }
+        
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-flex { flex-direction: column; gap: 10px; }
+            .visual-demo { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">UCONEX</div>
+            <div class="tagline">Estrategia Digital & Diseño Web</div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero-badge">Propuesta Personalizada</span>
+            <h1>Hola, Estefani.</h1>
+            <p>He preparado esta propuesta con la misma calidad y estrategia que usaremos para vender tu taller. No solo haremos una web, crearemos un sistema de conversión.</p>
+        </div>
+    </section>
+
+    <!-- VISUAL DEMO -->
+    <section class="visual-demo">
+        <div class="container">
+            <div class="demo-intro">
+                <h2>Así visualizamos tu proyecto</h2>
+                <p>Tu Landing Page no será texto plano. Tendrá una arquitectura visual diseñada para guiar la lectura en móviles (donde te verá el 90% de la gente) y cerrar la venta.</p>
+            </div>
+
+            <div class="mockup-grid">
+                
+                <!-- Mockup 1: Sales Page -->
+                <div>
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <!-- Hero Web -->
+                        <div class="wf-header">
+                            <div style="font-size: 0.8rem; margin-bottom: 5px; opacity: 0.8;">TU TALLER EXCLUSIVO</div>
+                            <div class="wf-title" style="background: #fff; width: 90%;"></div>
+                            <div class="wf-title" style="background: #fff; width: 60%;"></div>
+                            <div class="wf-btn">QUIERO INSCRIBIRME</div>
+                        </div>
+                        <!-- Sections -->
+                        <div class="wf-section">
+                            <div class="wf-line" style="width: 40%; background: #000;"></div> <!-- Titulo sección -->
+                            <p style="font-size: 0.7rem; color: #666; margin-bottom: 10px;">¿Te sientes estancada en...? Conectamos con el dolor del cliente aquí.</p>
+                            <div class="wf-line"></div>
+                            <div class="wf-line short"></div>
+                        </div>
+                        <div class="wf-section" style="background: #f9f9f9;">
+                            <div class="wf-img-placeholder">FOTO / VIDEO DEL TALLER</div>
+                            <div class="wf-line"></div>
+                            <div class="wf-line short"></div>
+                        </div>
+                    </div>
+                    <div class="mockup-label">1. Landing de Venta (6-7 Secciones)</div>
+                    <p style="text-align: center; font-size: 0.8rem; color: #666; margin-top: 5px;">Optimizada para scroll infinito y lectura fácil.</p>
+                </div>
+
+                <!-- Mockup 2: Thank You Page -->
+                <div>
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div style="padding: 40px 20px; text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🎉</div>
+                            <h3 style="margin-bottom: 15px;">¡Registro Exitoso!</h3>
+                            <p style="font-size: 0.8rem; color: #666;">Gracias por tu compra. El siguiente paso es vital:</p>
+                            
+                            <!-- WhatsApp Button Simulation -->
+                            <div class="wf-whatsapp-btn">
+                                <span>UNIRME A LA COMUNIDAD</span>
+                            </div>
+                            
+                            <p style="font-size: 0.7rem; color: #999; margin-top: 10px;">Te redirigimos a WhatsApp para empezar.</p>
+                        </div>
+                    </div>
+                    <div class="mockup-label">2. Página de Gracias Estratégica</div>
+                    <p style="text-align: center; font-size: 0.8rem; color: #666; margin-top: 5px;">Diseñada para no perder ni un solo alumno.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 style="text-align: center;">Inversión para tu Lanzamiento</h2>
+            <p style="text-align: center; color: #666;">Selecciona el nivel de acompañamiento estratégico que necesitas.</p>
+            
+            <div class="pricing-grid">
+                
+                <!-- Plan 1 -->
+                <div class="price-card">
+                    <div class="price-header">
+                        <h3>Diseño + Implementación</h3>
+                        <p>Ideal si ya tienes los textos de venta validados y listos para usar.</p>
+                    </div>
+                    <span class="price-amount"><span>$</span>230<span>USD</span></span>
+                    
+                    <a href="#" class="btn">Elegir Opción Estándar</a>
+
+                    <ul class="features-list">
+                        <li>Diseño Gráfico Uconex <span>✔</span></li>
+                        <li>Montaje 7 Secciones <span>✔</span></li>
+                        <li>Página de Gracias + WhatsApp <span>✔</span></li>
+                        <li>Adaptación Móvil Perfecta <span>✔</span></li>
+                        <li style="opacity: 0.4;">Redacción Persuasiva (Copy) <span>✖</span></li>
+                    </ul>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="price-card featured">
+                    <div class="price-header">
+                        <div style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 5px; color: #ccc;">Recomendado ⭐</div>
+                        <h3>Llave en Mano (Full)</h3>
+                        <p>Diseño + Estrategia de Copywriting. Yo escribo para vender.</p>
+                    </div>
+                    <span class="price-amount"><span>$</span>322<span>USD</span></span>
+                    
+                    <a href="#" class="btn btn-outline">Elegir Opción Estratégica</a>
+
+                    <ul class="features-list">
+                        <li><strong>Todo lo del plan anterior</strong> <span>✔</span></li>
+                        <li><strong>Redacción de Ventas (Copy)</strong> <span>✔</span></li>
+                        <li>Títulos Gancho (Persuasión) <span>✔</span></li>
+                        <li>Estructura Psicológica <span>✔</span></li>
+                        <li>Optimización de Conversión <span>✔</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>UCONEX</h3>
+            <p>Ayudamos a expertos a escalar sus talleres.</p>
+            <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 20px;">Tiempo de entrega estimado: 7 a 10 días hábiles.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
